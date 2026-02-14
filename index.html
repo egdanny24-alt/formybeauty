@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Be My Valentine 🌿💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  padding: 20px;
+  max-width: 400px;
+  width: 100%;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+  background: linear-gradient(45deg, #ffe1e9, #ff4d6d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+
+p {
+  font-size: 1.1rem;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  position: relative;
+  height: 150px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.2s ease;
+}
+
+.yes {
+  background: white;
+  color: #ff4d6d;
+  left: 15%;
+}
+
+.no {
+  background: #ff4d6d;
+  color: white;
+  right: 15%;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Confetti */
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Pop-in animation for GIF */
+@keyframes popIn {
+  0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+  100% { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+/* Love Letter Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.letter {
+  background: #fffaf0;
+  color: #444;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  position: relative;
+  animation: popUp 0.6s ease forwards;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Decorative Leaves */
+.leaf {
+  position: absolute;
+  font-size: 28px;
+  animation: sway 3s ease-in-out infinite alternate;
+}
+
+.leaf1 { top: -15px; left: -10px; }
+.leaf2 { bottom: -15px; right: -10px; }
+.leaf3 { top: -15px; right: -10px; }
+
+@keyframes sway {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+.letter h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #e63946;
+}
+
+.letter p {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.closeBtn {
+  margin-top: 20px;
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: none;
+  background: #e63946;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will You Be My Valentine? 🌸💖</h1>
+  <p>You only have one correct answer...</p>
+
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">YES 💖</button>
+    <button class="no" id="noBtn">NO 😭</button>
+  </div>
+</div>
+
+<!-- Love GIF -->
+<img id="loveGif" src="love.gif" alt="Love" style="display:none; position:fixed; top:10px; left:50%; transform:translateX(-50%); width:120px; height:auto; z-index:1000; pointer-events:none; animation:popIn 0.6s ease;">
+
+<!-- Love Letter -->
+<div class="overlay" id="overlay">
+  <div class="letter">
+    <div class="leaf leaf1">🌿</div>
+    <div class="leaf leaf2">🍃</div>
+    <div class="leaf leaf3">🌿</div>
+
+    <h2>Mi Princesa 💌</h2>
+    <p>
+      ¡Hola, mi princesa! Te amo tanto. Solo quiero decir que eres muy preciada para mí y, como dicen, mi querida, amar a alguien es ver su alma sin armadura y aun así elegir estar a su lado. Prometo proteger tu corazón, hacerte reír y elegirte cada día. ¡Te amo, mi bella querida! 💖
+    </p>
+
+    <button class="closeBtn" onclick="closeLetter()">Close 💕</button>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+let noAttempts = 0;
+
+// Move NO button to avoid click
+function moveButton(e) {
+  if (e) e.preventDefault();
+
+  noAttempts++;
+
+  const padding = 20;
+  const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+  const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+  noBtn.style.position = "fixed";
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+
+  const yesBtn = document.querySelector(".yes");
+  yesBtn.style.transform = `scale(${1 + noAttempts * 0.1})`;
+}
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+// Say YES function
+function sayYes() {
+  createHearts();
+  createConfetti();
+  document.getElementById("overlay").style.display = "flex";
+
+  // Show love GIF
+  const gif = document.getElementById("loveGif");
+  gif.style.display = "block";
+}
+
+// Close letter
+function closeLetter() {
+  document.getElementById("overlay").style.display = "none";
+
+  // Hide love GIF
+  const gif = document.getElementById("loveGif");
+  gif.style.display = "none";
+}
+
+// Floating hearts
+function createHearts() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 4000);
+  }
+}
+
+// Confetti effect
+function createConfetti() {
+  const colors = ["#ff4d6d", "#ff758c", "#fff1f0", "#ffd6e0"];
+  for (let i = 0; i < 30; i++) {
+    const confetti = document.createElement("div");
+    confetti.style.position = "fixed";
+    confetti.style.width = confetti.style.height = Math.random() * 8 + 5 + "px";
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.top = "-10px";
+    confetti.style.borderRadius = "50%";
+    confetti.style.opacity = 0.8;
+    confetti.style.pointerEvents = "none";
+    confetti.style.animation = `fall ${(Math.random() * 2 + 2)}s linear forwards`;
+    document.body.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
+
